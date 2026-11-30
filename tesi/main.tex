@@ -59,6 +59,10 @@
     hline{2} = {0.05em}
 }
 
+% Acknowledgements after the bibliography and the lists of figures and tables
+% (the class adds those with \AtEndDocument, so this hook runs after them)
+\AtEndDocument{\input{chapters/acknowledgements.tex}}
+
 \begin{document}
     \input{chapters/introduction.tex}
     \input{chapters/model_intro.tex}
