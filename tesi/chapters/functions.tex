@@ -109,7 +109,14 @@ La funzione di abbandono dipende da due parametri, $\beta$ e $\sigma_\nu$, che h
 
 Il parametro $\beta \in [0, 1]$ rappresenta l'ampiezza massima della funzione di abbandono, cioè la frazione massima di atleti che possono abbandonare in una singola seduta. Il valore $\beta = 0$ corrisponde al caso in cui non ci sono abbandoni dalla popolazione considerata, mentre $\beta = 1$ corrisponde al caso in cui il tasso di abbandono raggiunge il valore massimo consentito, cioè $1$. Nella pratica, $\beta$ è limitato dal fatto che il tasso di abbandono non può superare l'unità, altrimenti la popolazione diventerebbe negativa. Il parametro $\beta$ è adimensionale, perché rappresenta una frazione. \par
 
-Il parametro $\sigma_\nu \in \mathbb{R}_{> 0}$, come per $\mu$, rappresenta la larghezza del picco della funzione di abbandono, cioè la velocità con cui gli abbandoni crescono nel tempo.
+Il parametro $\sigma_\nu \in \mathbb{R}_{> 0}$, come per $\mu$, rappresenta la larghezza del picco della funzione di abbandono, cioè la velocità con cui gli abbandoni crescono nel tempo. Valori piccoli concentrano gli abbandoni nelle ultime sedute, mentre valori grandi li distribuiscono su tutto il periodo, come mostrato nella \autoref{fig:function-nu-sigma}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width = \textwidth]{functions/nu_sigma.pdf}
+    \caption{Funzione di abbandono $\nu$ al variare del parametro $\sigma_\nu$}\label{fig:function-nu-sigma}
+\end{figure}
+
 
 \section{Funzione di infortunio}
 
@@ -151,9 +158,23 @@ La funzione di infortunio dipende da cinque parametri, $\gamma$, $\omega_f$, $\o
 
 Il parametro $\gamma \in [0,1]$, analogo di $\beta$ per $\nu$, rappresenta il moltiplicatore di rischio specifico della popolazione a cui la funzione si applica. Il valore $\gamma = 0$ corrisponde al caso in cui la popolazione non ha rischio di infortunio, mentre $\gamma = 1$ corrisponde al caso in cui il rischio massimo è pari a $1$. Nel modello, $\gamma$ assume valori diversi a seconda della popolazione: $\gamma_S$ per i sani, $\gamma_P$ per i pregressi e $\gamma_M$ per i malconci. Si assume $\gamma_S \leq \gamma_P \leq \gamma_M$, a riflettere il fatto che gli atleti con infortuni pregressi o in corso sono considerati più a rischio rispetto agli atleti sani. \par
 
-I parametri $\omega_f, \omega_p, \omega_d \in \mathbb{R}_{> 0}$ rappresentano il peso rispettivamente della fatica fisica, della fatica psicologica e della densità di atleti sul tatami. Il valore $\omega_\cdot \to 0^+$ corrisponde al caso in cui la variabile non influenza il rischio, mentre valori più grandi corrispondono a una dipendenza più forte. \par
+I parametri $\omega_f, \omega_p, \omega_d \in \mathbb{R}_{> 0}$ rappresentano il peso rispettivamente della fatica fisica, della fatica psicologica e della densità di atleti sul tatami. Il valore $\omega_\cdot \to 0^+$ corrisponde al caso in cui la variabile non influenza il rischio, mentre valori più grandi corrispondono a una dipendenza più forte. La \autoref{fig:function-lambda-d} mostra l'effetto della densità: a parità di fatica, un tatami più affollato sposta la curva verso sinistra, e il rischio cresce prima. \par
 
-Il parametro $b \in \mathbb{R}_{\geq 0}$ rappresenta il fattore di traslazione del valore di soglia. Il ruolo di $b$ è quello di evitare che un atleta fresco in un tatami vuoto abbia un rischio di infortunio non trascurabile. Senza $b$, il rischio in assenza di fatica e densità sarebbe $\frac{\gamma}{2}$, che potrebbe essere troppo alto.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width = \textwidth]{functions/lambda_d.pdf}
+    \caption{Funzione di infortunio $\lambda$ al variare della densità $d$}\label{fig:function-lambda-d}
+\end{figure}
+
+
+Il parametro $b \in \mathbb{R}_{\geq 0}$ rappresenta il fattore di traslazione del valore di soglia. Il ruolo di $b$ è quello di evitare che un atleta fresco in un tatami vuoto abbia un rischio di infortunio non trascurabile. Senza $b$, il rischio in assenza di fatica e densità sarebbe $\frac{\gamma}{2}$, che potrebbe essere troppo alto. La \autoref{fig:function-lambda-b} mostra come cambia la funzione al variare di $b$: aumentando la soglia, la curva si sposta verso destra e serve più fatica per raggiungere lo stesso rischio.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width = \textwidth]{functions/lambda_b.pdf}
+    \caption{Funzione di infortunio $\lambda$ al variare della soglia $b$}\label{fig:function-lambda-b}
+\end{figure}
+
 
 \subsection{Proprietà}
 
@@ -291,7 +312,14 @@ La forma sigmoide permette di rappresentare scenari diversi variando i parametri
 
 Il parametro $\omega_r \in [0, 1]$ rappresenta l'ampiezza massima della funzione di recupero, cioè il tasso di recupero massimo che può essere raggiunto. Il valore $\omega_r = 0$ corrisponde al caso in cui non c'è recupero, mentre $\omega_r = 1$ corrisponde al caso in cui il recupero massimo è pari a $1$. Il limite superiore $\omega_r \leq 1$ garantisce che la fatica non diventi negativa, perché il termine di recupero $r(t) \bar{F}_\cdot(t)$ non supera $\bar{F}_\cdot(t)$. \par
 
-Il parametro $\sigma_r \in \mathbb{R}_{\geq 0}$ rappresenta la velocità di decadimento del recupero. Il valore $\sigma_r = 0$ corrisponde a un recupero costante, mentre valori più grandi corrispondono a un recupero che decresce più rapidamente. Il parametro $\sigma_r$ controlla la scala temporale del decadimento, cioè quanto rapidamente il recupero passa da un valore alto a un valore basso.
+Il parametro $\sigma_r \in \mathbb{R}_{\geq 0}$ rappresenta la velocità di decadimento del recupero. Il valore $\sigma_r = 0$ corrisponde a un recupero costante, mentre valori più grandi corrispondono a un recupero che decresce più rapidamente. Il parametro $\sigma_r$ controlla la scala temporale del decadimento, cioè quanto rapidamente il recupero passa da un valore alto a un valore basso. La \autoref{fig:function-r-sigma} mostra la funzione per diversi valori di $\sigma_r$ su un orizzonte di $50$ sedute: con $\sigma_r = 0$ il recupero resta costante, mentre con $\sigma_r = 0.5$ si annulla quasi del tutto già dopo dieci sedute.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width = 0.75\textwidth]{functions/r_sigma.pdf}
+    \caption{Funzione di recupero $r$ al variare del parametro $\sigma_r$}\label{fig:function-r-sigma}
+\end{figure}
+
 
 \subsection{Proprietà}
 

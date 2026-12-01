@@ -269,6 +269,53 @@ Con infortuni totali non si intendono le singole persone che si sono infortunate
     \end{tblr}
 \end{table}
 
+\subsection{Il primo passo della simulazione}\label{sec:primo-passo}
+
+Prima di descrivere i risultati, è utile vedere come il modello calcola un singolo passo. Svolgiamo quindi a mano il primo passo della simulazione, da $t = 0$ a $t = 1$, con i parametri calibrati. La prima seduta è un giorno di randori, quindi $c_f(0) = c_p(0) = 1$.
+
+\paragraph{Ingressi e abbandoni}
+All'inizio del periodo $x = 0$ e la funzione di crescita vale il suo massimo, $\mu(0) = \omega_\mu = 5$: entrano $\alpha \cdot 5 = 4$ nuovi sani e $(1 - \alpha) \cdot 5 = 1$ nuovo pregresso. La funzione di abbandono, invece, vale
+\[
+    \nu(0, \beta_\cdot) = \beta_\cdot \exp\left(-\frac{1}{2 \sigma_\nu^2}\right) \approx \beta_\cdot \cdot 2 \cdot 10^{-10},
+\]
+quindi nella prima seduta gli abbandoni sono praticamente nulli.
+
+\paragraph{Rischio}
+La densità sul tatami è $d = \frac{400 + 100 + 0}{800} = 0.625$ e la fatica è nulla, quindi il rischio relativo è
+\[
+    s\left(\omega_f \cdot 0 + \omega_p \cdot 0 + \omega_d \cdot 0.625 - b\right) = s(0.125 - 1) = s(-0.875) \approx 0.294.
+\]
+Moltiplicando il rischio relativo per i moltiplicatori di rischio si ottiene la probabilità di infortunarsi nella seduta: circa lo $0.63\%$ per un sano e circa l'$1.18\%$ per un pregresso.
+
+\paragraph{Infortuni}
+Gli infortuni attesi sono quindi circa $2.50$ tra i $400$ sani e circa $1.18$ tra i $100$ pregressi, mentre non ci sono ancora malconci. In totale si verificano circa $3.68$ infortuni: una frazione $\pi \approx 0.397$ è grave, quindi circa $1.46$ atleti passano in $I$, mentre i restanti $2.22$ passano in $M$. Nessun infortunato può ancora recuperare, perché $I(0) = 0$.
+
+\paragraph{Fatica}
+La fatica passa da $0$ a
+\[
+    \bar{F}_\cdot(1) = \bar{F}_\cdot(0) + c(0) - r(0) \bar{F}_\cdot(0) = 0 + 1 - 1 \cdot 0 = 1:
+\]
+il carico del randori si aggiunge interamente, perché non c'è ancora fatica da smaltire.
+
+\paragraph{Risultato}
+La \autoref{tab:sim-primo-passo} riassume lo stato del gruppo prima e dopo la prima seduta. La popolazione totale cresce esattamente dei $5$ nuovi ingressi, come previsto dalla conservazione della popolazione, mentre gli infortuni ne cambiano soltanto la composizione. Ripetendo lo stesso calcolo per $50$ sedute si ottengono i risultati descritti nelle sezioni seguenti.
+
+\begin{table}[ht]
+    \centering
+    \caption{Stato del gruppo prima e dopo la prima seduta}\label{tab:sim-primo-passo}
+    \begin{tblr}{
+        colspec = {lcc},
+    }
+        & $t = 0$ & $t = 1$ \\
+        Sani $S$ & $400$ & $401.50$ \\
+        Pregressi $P$ & $100$ & $99.82$ \\
+        Infortunati $I$ & $0$ & $1.46$ \\
+        Malconci $M$ & $0$ & $2.22$ \\
+        Popolazione totale $N$ & $500$ & $505.00$ \\
+        Fatica $\bar{F}_f = \bar{F}_p$ & $0$ & $1$ \\
+    \end{tblr}
+\end{table}
+
 \subsection{Popolazione totale}
 
 La \autoref{fig:sim-totale} mostra la popolazione totale rispetto a quella iniziale. Si possono distinguere tre fasi. \par
@@ -335,7 +382,7 @@ Gli infortuni si distribuiscono tra le popolazioni nel modo seguente: circa $184
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width = \textwidth]{simulazione/infortuni_per_popolazione.pdf}
+    \includegraphics[width = 0.8\textwidth]{simulazione/infortuni_per_popolazione.pdf}
     \caption{Infortuni per popolazione di provenienza}\label{fig:sim-infortuni-popolazione}
 \end{figure}
 
@@ -350,7 +397,7 @@ La \autoref{fig:sim-sensibilita} mostra la variazione degli infortuni totali, co
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width = \textwidth]{simulazione/sensibilita.pdf}
+    \includegraphics[width = 0.85\textwidth]{simulazione/sensibilita.pdf}
     \caption{Variazione degli infortuni totali al variare di ciascun parametro del $20\%$}\label{fig:sim-sensibilita}
 \end{figure}
 
