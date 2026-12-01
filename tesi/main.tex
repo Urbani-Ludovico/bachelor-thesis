@@ -7,7 +7,8 @@
     Subtitle = {{Dinamica e Controllo per lo studio degli infortuni a mezzo di un nuovo modello matematico}},
     Student = {{Ludovico Urbani}},
     Teacher = {{Prof.~Alberto d'Onofrio}},
-    ThesisType = {{Tesi di laurea triennale}}
+    ThesisType = {{Tesi di laurea triennale}},
+    LineSpacing = 1.3
 ]{unitsthesis}
 
 % Bibliography database
@@ -56,8 +57,15 @@
 % Booktabs-style rules for every tblr
 \SetTblrInner{
     hline{1,Z} = {0.08em},
-    hline{2} = {0.05em}
+    hline{2} = {0.05em},
+    rowsep = 4pt
 }
+
+% More space around floats, so figures and tables do not crowd the text
+\setlength{\intextsep}{20pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{24pt plus 4pt minus 4pt}
+\setlength{\floatsep}{20pt plus 4pt minus 2pt}
+\captionsetup{skip = 10pt}
 
 % Acknowledgements after the bibliography and the lists of figures and tables
 % (the class adds those with \AtEndDocument, so this hook runs after them)
