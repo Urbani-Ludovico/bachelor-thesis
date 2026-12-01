@@ -76,7 +76,40 @@ il modello con il controllo si può scrivere come:
 
 Rispetto al modello senza controllo, l'unica differenza consiste nel fattore $(1 - u(t))$ che precede tutti i termini di infortunio. Tutti gli altri flussi rimangono invariati: gli ingressi, gli abbandoni, il recupero parziale da $I$ a $M$ e l'accumulo della fatica non dipendono dalla prevenzione. \par
 
-Questa scelta rispecchia il tipo di prevenzione preso in considerazione. Il riscaldamento, gli esercizi di rinforzo e la sorveglianza delle coppie riducono la probabilità di infortunarsi, ma non modificano il carico della seduta e dunque non incidono sulla fatica accumulata dagli atleti. Parimenti, la prevenzione non favorisce una guarigione più rapida degli atleti già infortunati e non influenza direttamente la loro decisione di abbandonare. \par
+Questa scelta rispecchia il tipo di prevenzione preso in considerazione. Il riscaldamento, gli esercizi di rinforzo e la sorveglianza delle coppie riducono la probabilità di infortunarsi, ma non modificano il carico della seduta e dunque non incidono sulla fatica accumulata dagli atleti. Parimenti, la prevenzione non favorisce una guarigione più rapida degli atleti già infortunati e non influenza direttamente la loro decisione di abbandonare. La \autoref{fig:catena-controllo} mostra il punto in cui agisce la prevenzione. \par
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        block/.style = {
+            rectangle, rounded corners = 4pt, draw = ColorP, line width = 1pt, fill = ColorP!12,
+            minimum width = 2.6cm, minimum height = 1.4cm, align = center
+        },
+        input/.style = {
+            rectangle, rounded corners = 4pt, draw = gray, line width = 0.8pt, fill = gray!8,
+            minimum width = 2.6cm, minimum height = 1cm, align = center
+        },
+        flow/.style = {-Stealth, line width = 1.2pt}
+    ]
+        \node[block] (load) {Carico\\ $c_f(t)$, $c_p(t)$};
+        \node[block, right = 1cm of load] (fatigue) {Fatica media\\ $\bar{F}_f$, $\bar{F}_p$};
+        \node[block, right = 1cm of fatigue] (risk) {Rischio\\ $\lambda$};
+        \node[block, draw = ColorI, fill = ColorI!12, right = 2.2cm of risk] (injuries) {Infortuni\\ in $S$, $P$, $M$};
+
+        \node[input, above = 0.8cm of fatigue] (recovery) {Recupero $r(t)$};
+        \node[input, above = 0.8cm of risk] (density) {Densità $d$};
+        \coordinate (cut) at ($(risk.east)!0.5!(injuries.west)$);
+        \node[input, draw = ColorS, fill = ColorS!12, below = 1cm of cut] (prevention) {Prevenzione $u(t)$};
+
+        \draw[flow] (load) -- node[above, font = \small] {$+$} (fatigue);
+        \draw[flow] (fatigue) -- (risk);
+        \draw[flow] (risk) -- node[above, font = \small] {$\times (1 - u)$} (injuries);
+        \draw[flow, draw = gray] (recovery) -- node[right, font = \small] {$-$} (fatigue);
+        \draw[flow, draw = gray] (density) -- (risk);
+        \draw[flow, draw = ColorS] (prevention) -- (cut);
+    \end{tikzpicture}
+    \caption[Dove agisce la prevenzione]{Il controllo agisce soltanto sul passaggio dal rischio agli infortuni, mentre carico e fatica restano invariati}\label{fig:catena-controllo}
+\end{figure}
 
 Occorre tuttavia rilevare che il controllo produce anche effetti indiretti. Riducendo gli infortuni, la prevenzione trattiene più atleti nelle popolazioni $S$ e $P$, le quali abbandonano meno degli infortunati e dei malconci. Inoltre mantiene un maggior numero di atleti sul tatami, modificando così la densità e, di conseguenza, il rischio delle sedute successive. Per questo motivo l'effetto complessivo di una strategia di prevenzione non può essere calcolato semplicemente moltiplicando il numero di infortuni per $(1 - u)$, ma richiede di simulare il modello. \par
 

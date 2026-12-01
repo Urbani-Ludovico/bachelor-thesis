@@ -213,12 +213,32 @@ Questa forma può essere scritta in modo compatto come
 \[
     c_f(t) = c_p(t) = \frac{1}{2}\left((2 - t) \bmod 3\right),
 \]
-dove l'operatore $\bmod$ restituisce il resto della divisione intera. La funzione è periodica con periodo $3$ e rappresenta un ciclo di allenamento in cui il carico varia tra alto, medio e nullo. La scelta di questa forma è motivata dalla necessità di rappresentare la periodicità del carico su scale temporali brevi, senza introdurre una forma analitica continua. Il carico periodico è una funzione definita su un dominio discreto e rispetta i vincoli di integrità del modello, perché i suoi valori sono non negativi. Affinché la fatica resti inoltre limitata nel tempo, il tasso di recupero deve essere sufficientemente grande da smaltire la fatica accumulata.
+dove l'operatore $\bmod$ restituisce il resto della divisione intera. La funzione è periodica con periodo $3$ e rappresenta un ciclo di allenamento in cui il carico varia tra alto, medio e nullo. Il ciclo è schematizzato nella \autoref{fig:ciclo-carico}. La scelta di questa forma è motivata dalla necessità di rappresentare la periodicità del carico su scale temporali brevi, senza introdurre una forma analitica continua. Il carico periodico è una funzione definita su un dominio discreto e rispetta i vincoli di integrità del modello, perché i suoi valori sono non negativi. Affinché la fatica resti inoltre limitata nel tempo, il tasso di recupero deve essere sufficientemente grande da smaltire la fatica accumulata.
 
 \begin{figure}[ht]
     \centering
     \includegraphics[width = \textwidth]{functions/c_periodico.pdf}
     \caption[Funzione di carico periodico]{Funzione di carico periodico, uguale per $c_f$ e $c_p$}\label{fig:function-c-periodico}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        session/.style = {
+            rectangle, rounded corners = 4pt, draw = ColorP, line width = 1pt,
+            minimum width = 3.2cm, minimum height = 1.5cm, align = center
+        },
+        flow/.style = {-Stealth, line width = 1.2pt}
+    ]
+        \node[session, fill = ColorP!45] (high) at (0, 0) {\textbf{Randori}\\[2pt] $c = 1$\\ \footnotesize $t = 3n$};
+        \node[session, fill = ColorP!22] (medium) at (4.6, 0) {\textbf{Tecnica}\\[2pt] $c = 0.5$\\ \footnotesize $t = 3n + 1$};
+        \node[session, fill = ColorP!6] (low) at (9.2, 0) {\textbf{Seduta leggera}\\[2pt] $c = 0$\\ \footnotesize $t = 3n + 2$};
+
+        \draw[flow] (high) -- (medium);
+        \draw[flow] (medium) -- (low);
+        \draw[flow] (low.south) -- ++(0, -0.6) -| node[pos = 0.25, below, font = \small] {ciclo successivo} (high.south);
+    \end{tikzpicture}
+    \caption[Ciclo del carico periodico]{Il ciclo di tre sedute del carico periodico}\label{fig:ciclo-carico}
 \end{figure}
 
 \paragraph{Carico variabile}

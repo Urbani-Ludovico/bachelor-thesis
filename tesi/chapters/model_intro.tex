@@ -180,7 +180,37 @@ La seconda riguarda la gravità dell'infortunio. Supponiamo che la probabilità 
 
 La terza riguarda l'esposizione al rischio. Supponiamo che in ogni seduta tutti gli atleti che possono allenarsi, cioè quelli in $S$, $P$ e $M$, siano esposti al rischio di infortunio, qualunque sia il carico della seduta. Il carico influenza il rischio soltanto attraverso la fatica accumulata: anche una seduta a carico nullo, come una seduta leggera o di scarico, comporta quindi un rischio, dovuto alla fatica residua e alla densità sul tatami. Se in un giorno gli atleti non si allenassero affatto, il modello sovrastimerebbe gli infortuni di quel giorno. \par
 
-La quarta riguarda l'ordine degli eventi nella seduta. Supponiamo che gli abbandoni, gli infortuni e i recuperi di una seduta avvengano tutti a partire dalle popolazioni all'inizio della seduta, cioè al passo $t$, e producano i loro effetti al passo $t+1$. Un atleta, quindi, non può infortunarsi e abbandonare nella stessa seduta: per questo motivo, affinché le popolazioni restino non negative, la somma dei tassi di uscita da ciascuna popolazione non deve superare $1$. \par
+La quarta riguarda l'ordine degli eventi nella seduta. Supponiamo che gli abbandoni, gli infortuni e i recuperi di una seduta avvengano tutti a partire dalle popolazioni all'inizio della seduta, cioè al passo $t$, e producano i loro effetti al passo $t+1$. Un atleta, quindi, non può infortunarsi e abbandonare nella stessa seduta: per questo motivo, affinché le popolazioni restino non negative, la somma dei tassi di uscita da ciascuna popolazione non deve superare $1$. La \autoref{fig:passo-seduta} schematizza un passo del modello. \par
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        state/.style = {
+            rectangle, rounded corners = 4pt, draw = ColorP, line width = 1pt, fill = ColorP!12,
+            minimum width = 2.8cm, minimum height = 2.4cm, align = center
+        },
+        process/.style = {
+            rectangle, rounded corners = 4pt, draw = gray, line width = 0.8pt, fill = gray!8,
+            minimum width = 4.6cm, minimum height = 0.9cm, align = center, font = \small
+        },
+        flow/.style = {-Stealth, line width = 1pt}
+    ]
+        \node[state] (now) {Passo $t$\\[3pt] \small $S, P, I, M$\\ \small $\bar{F}_f, \bar{F}_p$};
+        \node[state, draw = ColorS, fill = ColorS!12] (next) at (10.6, 0) {Passo $t+1$\\[3pt] \small $S, P, I, M$\\ \small $\bar{F}_f, \bar{F}_p$};
+
+        \node[process] (in) at (5.3, 2.8) {Ingressi $\mu$};
+        \node[process] (out) at (5.3, 1.4) {Abbandoni $\nu$};
+        \node[process, draw = ColorI, fill = ColorI!10] (inj) at (5.3, 0) {Infortuni $\lambda$: gravi $\pi$, lievi $1 - \pi$};
+        \node[process, draw = ColorM, fill = ColorM!12] (rec) at (5.3, -1.4) {Recupero parziale $\rho$};
+        \node[process] (fat) at (5.3, -2.8) {Fatica: carico $c$, recupero $r$};
+
+        \foreach \p/\y in {in/0.8, out/0.4, inj/0, rec/-0.4, fat/-0.8} {
+            \draw[flow, draw = gray] ([yshift = \y cm] now.east) -- (\p.west);
+            \draw[flow] (\p.east) -- ([yshift = \y cm] next.west);
+        }
+    \end{tikzpicture}
+    \caption[Un passo del modello]{Un passo del modello: tutti i flussi sono calcolati a partire dallo stato al passo $t$ e producono insieme lo stato al passo $t+1$}\label{fig:passo-seduta}
+\end{figure}
 
 La quinta riguarda l'assenza di memoria. Supponiamo che la probabilità di passare da una popolazione all'altra dipenda soltanto dalla popolazione in cui si trova l'atleta, e non da quanto tempo vi si trova. In particolare, un infortunato grave torna allenabile con la stessa probabilità $\rho$ in ogni seduta, indipendentemente da quando si è infortunato. Il tempo passato in $I$ è quindi casuale, con media pari a $1 / \rho$ sedute: alcuni atleti tornano ad allenarsi presto, altri molto più tardi. Nella realtà la durata di un infortunio dipende dal tipo di lesione, ma questa ipotesi permette di descrivere il recupero con un solo parametro. \par
 
@@ -219,6 +249,39 @@ Nelle equazioni del modello sono presenti cinque funzioni, che regolano i proces
     \item Funzione di recupero $r$: descrive il tasso di smaltimento della fatica in ogni seduta. Il recupero può essere massimo all'inizio del periodo, quando gli atleti sono freschi, e decrescere con il passare delle settimane.
 \end{itemize}
 
-% one more line on this page, so the chapter does not end with a single line on a new page
-\enlargethispage{\baselineskip}
-Queste funzioni verranno specificate in dettaglio più avanti, dove verranno definite le loro forme analitiche, i parametri, i domini e le proprietà. In questa sede è sufficiente averne un'idea qualitativa: $\mu$ e $\nu$ regolano i flussi di popolazione, $\lambda$ regola il rischio di infortunio, $c$ fornisce il carico di allenamento e $r$ regola la dinamica della fatica. Le loro interazioni determinano l'evoluzione del sistema e la composizione del gruppo nel tempo.
+Queste funzioni verranno specificate in dettaglio più avanti, dove verranno definite le loro forme analitiche, i parametri, i domini e le proprietà. In questa sede è sufficiente averne un'idea qualitativa: $\mu$ e $\nu$ regolano i flussi di popolazione, $\lambda$ regola il rischio di infortunio, $c$ fornisce il carico di allenamento e $r$ regola la dinamica della fatica. Le loro interazioni determinano l'evoluzione del sistema e la composizione del gruppo nel tempo. La \autoref{fig:funzioni-variabili} mostra in quali equazioni compare ciascuna funzione.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        funcbox/.style = {
+            rectangle, rounded corners = 4pt, draw = gray, line width = 0.8pt, fill = gray!8,
+            minimum width = 3.4cm, minimum height = 0.9cm, align = center, font = \small
+        },
+        statevar/.style = {
+            rectangle, rounded corners = 4pt, line width = 1pt,
+            minimum width = 2.8cm, minimum height = 0.9cm, align = center, font = \small
+        },
+        link/.style = {-Stealth, line width = 0.8pt, draw = black!55}
+    ]
+        \node[funcbox] (mu) at (0, 3.4) {Crescita $\mu$};
+        \node[funcbox] (nu) at (0, 1.7) {Abbandono $\nu$};
+        \node[funcbox, draw = ColorI, fill = ColorI!10] (lambda) at (0, 0) {Infortunio $\lambda$};
+        \node[funcbox] (c) at (0, -2.1) {Carico $c_f$, $c_p$};
+        \node[funcbox] (r) at (0, -3.7) {Recupero $r$};
+
+        \node[statevar, draw = ColorS, fill = ColorS!12] (S) at (9, 3.4) {Sani $S$};
+        \node[statevar, draw = ColorP, fill = ColorP!12] (P) at (9, 2.1) {Pregressi $P$};
+        \node[statevar, draw = ColorI, fill = ColorI!12] (I) at (9, 0.8) {Infortunati $I$};
+        \node[statevar, draw = ColorM, fill = ColorM!12] (M) at (9, -0.5) {Malconci $M$};
+        \node[statevar, draw = gray, fill = gray!8] (Ff) at (9, -2.4) {Fatica $\bar{F}_f$};
+        \node[statevar, draw = gray, fill = gray!8] (Fp) at (9, -3.7) {Fatica $\bar{F}_p$};
+
+        \foreach \v in {S, P} \draw[link] (mu.east) -- (\v.west);
+        \foreach \v in {S, P, I, M} \draw[link] (nu.east) -- (\v.west);
+        \foreach \v in {S, P, I, M} \draw[link, draw = ColorI!80] (lambda.east) -- (\v.west);
+        \foreach \v in {Ff, Fp} \draw[link] (c.east) -- (\v.west);
+        \foreach \v in {Ff, Fp} \draw[link] (r.east) -- (\v.west);
+    \end{tikzpicture}
+    \caption[Funzioni e variabili di stato]{Le cinque funzioni del modello e le equazioni delle variabili di stato in cui compaiono}\label{fig:funzioni-variabili}
+\end{figure}
